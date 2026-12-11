@@ -10,4 +10,6 @@
 
 Data sparas lokalt i `data/` / Data stays local in `data/`.
 
+Juridik / Legal: [LEGAL.md](LEGAL.md)
+
 GPL-3.0 – se/see [LICENSE](LICENSE).
