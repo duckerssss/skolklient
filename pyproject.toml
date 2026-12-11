@@ -1,0 +1,13 @@
+[project]
+name = "skolklient"
+version = "0.1.0"
+description = "Lokal InfoMentor-klient med Stockholm stad-inloggning"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "playwright>=1.65.2",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[tool.uv]
+package = false

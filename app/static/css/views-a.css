@@ -1,0 +1,125 @@
+/* Stilar för today, schedule, info, messages. */
+
+/* ---------- gemensam händelserad (Läxor, Kalender, Idag) ---------- */
+.list > li.kal-row .aside .tag.outline { height: 18px; }
+.list > li.kal-row .main .title { overflow-wrap: anywhere; }
+
+/* ---------- schema ---------- */
+.tt-hours span.first { transform: none; top: 2px !important; }
+.tt-ev.tt-neutral {
+  background: transparent; color: var(--ink-3);
+  border: 1px dashed var(--line-strong);
+}
+.tt-ev.tt-neutral b { font-weight: 500; color: var(--ink-3); }
+/* Passerade dagar: grå text på dämpad ämnestint i stället för opacitet (behåller AA). */
+.tt-ev span { opacity: 1; }
+.tt-col.tt-past .tt-ev:not(.tt-neutral) {
+  background: oklch(var(--chip-bg-l) calc(var(--chip-bg-c) * .35) var(--h));
+  border-color: var(--line);
+}
+.tt-col.tt-past .tt-ev b, .tt-col.tt-past .tt-ev span { color: var(--ink-2); }
+.tt-col.tt-past .tt-ev b { font-weight: 500; }
+.tt-now { height: 1px; background: var(--accent); }
+.tt-now::before {
+  content: ""; position: absolute; left: -3px; top: -3px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+.tt-dayseg { display: flex; width: 100%; margin-bottom: var(--s3); }
+.tt-dayseg button { flex: 1 1 0; }
+
+.tt-sum { margin-top: var(--s4); font-size: var(--fs-sm); }
+.tt-sum summary {
+  cursor: pointer; color: var(--ink-2); font-weight: 500; width: max-content; max-width: 100%;
+  padding: var(--s1) 0;
+}
+.tt-sum summary:focus-visible { outline-offset: 2px; }
+.tt-sum-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s6);
+  margin-top: var(--s2); max-width: 840px;
+}
+.tt-sum-row { display: flex; align-items: center; gap: var(--s2); padding: 6px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.tt-sum-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.tt-sum-row .num { color: var(--ink-2); }
+@media (max-width: 900px) { .tt-sum-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); } }
+
+/* ---------- kalender ---------- */
+.kal-filter { display: flex; gap: var(--s2); margin-bottom: var(--s3); }
+.list .lead.kal-date { display: flex; flex-direction: column; line-height: 1.15; color: var(--ink-3); }
+.kal-date b { font-size: var(--fs-xl); font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.kal-date span { font-size: var(--fs-xs); }
+.kal-date.today b { color: var(--accent); }
+.kal-date.today span { color: var(--accent); font-weight: 600; }
+.kal-list > li.kal-first { border-top-color: var(--line-strong); }
+.kal-list > li.group-head + li.kal-first { border-top-color: var(--line); }
+.kal-list > li:not(.kal-first):not(.group-head) { border-top-style: dashed; }
+
+/* ---------- läxor ---------- */
+.list .lead.lax-lead { display: flex; align-items: center; gap: var(--s2); align-self: flex-start; padding-top: 1px; }
+.list .lead.lax-lead { flex-basis: 28px; }
+.list .lead.lax-lead.wide { flex-basis: 128px; }
+.lax-date { white-space: nowrap; }
+.list > li.group-head.lax-gh { display: flex; justify-content: space-between; gap: var(--s3); }
+.lax-gh-r { font-weight: 400; }
+.lax-showdone { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); cursor: pointer; }
+.lax-showdone .check { margin-top: 0; }
+
+/* ---------- idag ---------- */
+.idag-sum { margin-bottom: var(--s6); }
+.idag-sum-1 { font-size: var(--fs-lg); font-weight: 600; color: var(--ink); }
+.idag-sum-2 { font-size: var(--fs-md); color: var(--ink-2); margin-top: 2px; }
+.list .lead.idag-lead { flex-basis: 92px; }
+.idag-lessons .title .sq { margin-right: var(--s2); vertical-align: 1px; }
+.idag-lessons > li.now { background: var(--accent-soft); }
+.idag-lessons > li.past .title, .idag-lessons > li.past .lead, .idag-lessons > li.past .meta { color: var(--ink-3); }
+.idag-lessons > li.past .sq { opacity: .6; }
+.idag-lessons > li.idag-lunch .title { color: var(--ink-3); font-weight: 400; }
+.idag-lessons .aside { color: var(--ink-2); }
+.idag-state { font-weight: 600; color: var(--ink); }
+.idag-watch > li { align-items: center; }
+.idag-watch > li > .icon { color: var(--ink-3); }
+
+/* ---------- nyheter ---------- */
+.nyh-search, .msg-search { width: 100%; margin-bottom: var(--s2); }
+.nyh-list .title { font-size: var(--fs-md); }
+.nyh-author { color: var(--ink-2); }
+.nyh-hero { margin-bottom: var(--s6); }
+.reader a.back { margin: -4px 0 var(--s3) -8px; }
+.reader h2:focus { outline: none; }
+
+/* ---------- dokument ---------- */
+.dok-filter { display: flex; gap: var(--s2); margin-bottom: var(--s3); flex-wrap: wrap; }
+.dok-filter input { flex: 1 1 240px; max-width: 360px; }
+.dok-title { display: flex; gap: var(--s2); align-items: baseline; font-size: var(--fs-md); font-weight: 500; color: var(--ink); }
+.dok-title .icon { color: var(--ink-3); position: relative; top: 2px; }
+.dok-desc { margin-left: 24px; }
+.dok-type { font-size: var(--fs-sm); color: var(--ink-2); white-space: nowrap; }
+.dok-table td { vertical-align: middle; }
+@media (hover: hover) {
+  .dok-table tr.link:hover .dok-title span { text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 2px; }
+}
+
+/* ---------- notiser ---------- */
+.ntf-icon { display: inline-flex; flex: none; color: var(--ink-3); position: relative; top: 3px; }
+.ntf-n { color: var(--ink-3); font-weight: 400; }
+
+/* ---------- meddelanden ---------- */
+.msg-seg { margin-bottom: var(--s2); }
+.msg-empty { max-width: 560px; }
+.msg-empty .msg-seg { margin-bottom: var(--s4); }
+.msg-actions { display: flex; gap: var(--s2); margin-top: var(--s6); }
+
+/* ---------- smal skärm ---------- */
+@media (max-width: 600px) {
+  /* core döljer .lead i täta listor; datum, tid och avbockning behövs ändå */
+  .list.dense .lead.kal-date, .list.dense .lead.lax-lead, .list.dense .lead.idag-lead { display: flex; }
+  .list.dense .lead.kal-date { flex-basis: 44px; }
+  .list.dense .lead.lax-lead.wide { flex-basis: 116px; }
+  /* ämneskolumnen är dold på smal skärm; ingen tom datumkolumn i veckogrupperna */
+  .list.dense .lead.lax-lead.wide.nodate { flex-basis: 28px; }
+  .lax-lead.nodate .lax-date { display: none; }
+  .list.dense .lead.idag-lead { flex-basis: 84px; }
+  .list.dense > li.kal-row { flex-wrap: nowrap; }
+  .list > li.kal-row .aside { display: none; }
+  .list.dense > li.kal-row .main .meta { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .tt-sum-grid { grid-template-columns: minmax(0, 1fr); }
+}

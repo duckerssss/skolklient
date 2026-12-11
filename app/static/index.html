@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skolklient</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/views-a.css">
+  <link rel="stylesheet" href="/static/css/views-b.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23263040'/><path d='M9 10h14M9 16h14M9 22h8' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#view">Hoppa till innehåll</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-app">Skolklient</span><b id="pupilName"></b><span id="pupilMeta"></span></div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot" id="sessionBox"></div>
+    </aside>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+    <main>
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Meny" aria-controls="sidebar" aria-expanded="false"></button>
+        <div>
+          <h1 id="viewTitle" tabindex="-1">Idag</h1>
+          <div class="sub" id="viewSub"></div>
+        </div>
+        <div class="toolbar" id="toolbar"></div>
+      </header>
+      <div id="banner"></div>
+      <div class="content" id="view" tabindex="-1"></div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
