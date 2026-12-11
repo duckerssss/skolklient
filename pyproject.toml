@@ -2,6 +2,7 @@
 name = "skolklient"
 version = "0.1.0"
 description = "Lokal InfoMentor-klient med Stockholm stad-inloggning"
+license = "GPL-3.0-only"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.165.0",
